@@ -111,6 +111,16 @@ Claude Code를 `cafe-3pm` 폴더에서 열고 진행합니다.
 
 막히면 `--no-verify`로 건너뛰지 말고 원인을 고칩니다.
 
+### 주석
+
+**핵심만 간결하고 직관적으로 씁니다.**
+
+```js
+// 좋은 예: 서버 시각 사용 (손님 기기의 시계는 틀릴 수 있음)
+// 나쁜 예: createdAt 변수에 serverTimestamp 함수를 호출해서 나온 값을 넣어 준다
+createdAt: serverTimestamp()
+```
+
 ### 코드와 보안
 
 - 손님이 쓴 글은 `innerHTML`이 아니라 **`textContent`** 로 화면에 넣습니다.
