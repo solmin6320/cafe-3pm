@@ -1,6 +1,7 @@
 ---
 name: pr
-description: 현재 이슈 브랜치를 푸시하고 main으로 가는 PR을 자동으로 올린 뒤 칸반 카드를 In Review로 옮긴다. check 스킬을 통과한 커밋에서만 동작한다. "/pr", "PR 올려줘" 같은 요청에 사용한다.
+description: 현재 이슈 브랜치를 푸시하고 main으로 가는 PR을 자동으로 올린 뒤 칸반 카드를 In Review로 옮긴다. check 스킬을 통과한 커밋에서만 동작한다. 사용자가 /pr 을 직접 입력해 실행한다.
+disable-model-invocation: true
 ---
 
 # pr

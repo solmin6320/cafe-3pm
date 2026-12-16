@@ -1,7 +1,8 @@
 ---
 name: start
-description: 이슈 작업을 시작한다. 선행 이슈가 모두 Done인지 확인하고, 이슈 브랜치를 만들고, 칸반 카드를 In Progress로 옮긴다. "/start 5", "5번 이슈 시작" 같은 요청에 사용한다.
+description: 이슈 작업을 시작한다. 선행 이슈가 모두 Done인지 확인하고, 이슈 브랜치를 만들고, 칸반 카드를 In Progress로 옮긴다. 사용자가 /start 5 처럼 직접 입력해 실행한다.
 argument-hint: <이슈번호>
+disable-model-invocation: true
 ---
 
 # start
