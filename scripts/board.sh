@@ -1,7 +1,7 @@
 #!/bin/bash
 # 칸반 보드 카드 조회/이동
 #   scripts/board.sh status <이슈번호>
-#   scripts/board.sh move   <이슈번호> "<Todo|In Progress|In Review|Done>"
+#   scripts/board.sh move   <이슈번호> "<Pending Review|Todo|In Progress|In Review|Done>"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . .githooks/common.sh

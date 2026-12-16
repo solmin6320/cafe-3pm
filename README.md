@@ -19,6 +19,7 @@ npm install
 
 | 단계 | 클로드 스킬 | 칸반 컬럼 |
 |---|---|---|
+| 내용 검토: 의뢰인 확인이나 내용 확정이 필요한 이슈 | `/start`가 미정 내용을 질문 | Pending Review → Todo |
 | 이슈 시작: 선행 이슈 확인, 브랜치 생성 | `/start <이슈번호>` | Todo → In Progress |
 | 검사: 요구사항, 테스트, 깃 훅, 코드, 보안 | `/check` | In Progress |
 | PR 올리기 (`/check` 통과 후에만 가능) | `/pr` | In Progress → In Review |
