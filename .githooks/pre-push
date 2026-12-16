@@ -1,0 +1,23 @@
+#!/bin/sh
+# main 직접 푸시 차단 + 브랜치 이름 검사 + 코드 검사와 테스트
+. "$(dirname "$0")/common.sh"
+
+run_checks=0
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "❌ main에는 직접 푸시할 수 없습니다. PR을 사용해 주세요." >&2
+      exit 1 ;;
+    refs/heads/*) ;;
+    *) continue ;;  # 태그 등
+  esac
+  # 모두 0이면 원격 브랜치 삭제이므로 검사하지 않음
+  [ -z "$(printf '%s' "$local_sha" | tr -d 0)" ] && continue
+  name=${remote_ref#refs/heads/}
+  valid_branch "$name" || { explain_branch "$name"; exit 1; }
+  run_checks=1
+done
+
+[ "$run_checks" = 1 ] || exit 0
+npm run --silent lint || { echo "❌ 코드 검사 실패로 푸시를 중단했습니다." >&2; exit 1; }
+npm test --silent || { echo "❌ 테스트 실패로 푸시를 중단했습니다." >&2; exit 1; }

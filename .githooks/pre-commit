@@ -1,0 +1,11 @@
+#!/bin/sh
+# main 직접 커밋 차단 + 브랜치 이름 검사
+. "$(dirname "$0")/common.sh"
+
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0  # rebase 등 브랜치가 없는 상태
+
+if [ "$branch" = "main" ]; then
+  echo "❌ main에는 직접 커밋할 수 없습니다. 이슈 브랜치를 만들어 주세요." >&2
+  exit 1
+fi
+valid_branch "$branch" || { explain_branch "$branch"; exit 1; }

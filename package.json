@@ -1,0 +1,17 @@
+{
+  "name": "cafe-3pm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "lint": "eslint .",
+    "test": "node --test",
+    "security": "node scripts/security-check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}
