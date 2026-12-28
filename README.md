@@ -6,7 +6,7 @@
 
 ## 핵심 요약
 
-> **이슈 고르기 → `/start 번호` → 개발과 커밋 → `/check` → `/pr` → 병합**
+> **`/list`로 이슈 고르기 → `/start 번호` → 개발과 커밋 → `/check` → `/pr` → 병합**
 
 1. **이슈 없이 개발하지 않습니다.** 모든 작업은 칸반 보드의 이슈에서 시작합니다.
 2. **`main`에 직접 올리지 않습니다.** `main`은 배포용이며 PR로만 합칩니다.
@@ -24,7 +24,7 @@
 | [Git](https://git-scm.com) | 코드 관리 |
 | [Node.js](https://nodejs.org) 24 이상 | 테스트와 코드 검사 |
 | [GitHub CLI](https://cli.github.com) | 이슈, PR, 칸반 카드 다루기 |
-| [Claude Code](https://claude.com/claude-code) | `/start`, `/check`, `/pr` 스킬 실행 |
+| [Claude Code](https://claude.com/claude-code) | `/list`, `/start`, `/check`, `/pr` 스킬 실행 |
 
 **3. GitHub에 로그인하기.** `project` 권한이 있어야 칸반 카드를 옮길 수 있습니다.
 
@@ -53,7 +53,7 @@ Claude Code를 `cafe-3pm` 폴더에서 열고 진행합니다.
 
 | 순서 | 할 일 | 칸반 카드 |
 |---|---|---|
-| 1. 고르기 | `Todo`에서 이슈를 고릅니다. "먼저 끝내야 하는 이슈"가 모두 보라색이어야 시작할 수 있습니다. | Todo |
+| 1. 고르기 | `/list` → 시작할 수 있는 이슈를 보고 `Todo`에서 고릅니다. "먼저 끝내야 하는 이슈"가 모두 보라색이어야 시작할 수 있습니다. | Todo |
 | 2. 시작 | `/start 5` → 선행 이슈를 확인하고 브랜치를 만듭니다. | In Progress |
 | 3. 개발 | 이슈의 요구사항 표와 완료 조건에 맞게 만들고 커밋합니다. | In Progress |
 | 4. 검사 | `/check` → 실패한 항목이 있으면 고치고 다시 실행합니다. | In Progress |
@@ -80,10 +80,11 @@ Claude Code를 `cafe-3pm` 폴더에서 열고 진행합니다.
 
 ### 클로드 스킬
 
-**세 스킬은 개발자가 직접 입력해서 실행합니다.** Claude가 알아서 실행하지 않으며, "PR 올려줘"처럼 말로 부탁해도 실행되지 않습니다.
+**네 스킬은 개발자가 직접 입력해서 실행합니다.** Claude가 알아서 실행하지 않으며, "PR 올려줘"처럼 말로 부탁해도 실행되지 않습니다.
 
 | 스킬 | 하는 일 |
 |---|---|
+| `/list` | 선행 이슈가 끝나 시작할 수 있는 이슈를 Pending Review 표와 Todo 표로 보여 줍니다. `/start` 전에 씁니다. |
 | `/start 번호` | 선행 이슈가 Done인지 확인하고 브랜치를 만듭니다. Pending Review 이슈라면 미정 내용을 먼저 묻습니다. |
 | `/check` | **이슈 요구사항, 테스트, 깃 훅 연결, 코드 검사, 보안** 5가지를 검사합니다. |
 | `/pr` | `/check`를 통과한 커밋만 푸시하고 PR을 만듭니다. |
@@ -147,6 +148,7 @@ npm run lint       # 코드 검사
 npm test           # 테스트
 npm run security   # 보안 검사
 scripts/check.sh run                     # 자동 검사 한 번에 실행
+node scripts/list-ready.mjs              # 시작할 수 있는 이슈 보기
 scripts/board.sh status 5                # 카드 위치 확인
 scripts/board.sh move 5 "In Progress"    # 카드 옮기기
 ```
