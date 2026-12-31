@@ -58,7 +58,7 @@ Claude Code를 `cafe-3pm` 폴더에서 열고 진행합니다.
 | 3. 개발 | 이슈의 요구사항 표와 완료 조건에 맞게 만들고 커밋합니다. | In Progress |
 | 4. 검사 | `/check` → 실패한 항목이 있으면 고치고 다시 실행합니다. | In Progress |
 | 5. PR | `/pr` → 푸시하고 PR을 올립니다. | In Review |
-| 6. 병합 | GitHub에서 PR을 확인하고 병합합니다. 이슈는 자동으로 닫힙니다. | Done |
+| 6. 병합 | GitHub에서 PR을 확인하고 병합합니다. 이슈는 자동으로 닫힙니다. 검사를 통과하면 https://cafe-ohu-sesi.web.app 에 자동으로 배포됩니다. | Done |
 
 `/check` 뒤에 커밋을 추가했다면 `/check`를 다시 통과해야 `/pr`을 쓸 수 있습니다.
 
