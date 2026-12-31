@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>카페 오후 세 시</title>
+  <meta name="description" content="고양이 모카와 라떼가 있는 학교 앞 카페, 오후 세 시">
+  <meta name="theme-color" content="#A9D6EA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="페이지 안에서 이동">
+    <a href="#about">오시는 길</a>
+    <a href="#menu">메뉴</a>
+    <a href="#cats">모카와 라떼</a>
+    <a href="#reviews">손님 한마디</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>오후 세 시</h1>
+      <p>고양이 모카와 라떼가 있는<br>학교 앞 카페</p>
+    </div>
+    <!-- 오후 세 시 햇살이 드는 벽돌 벽(직접 그림)과 라떼 사진. 좁은 화면에서는 가운데 320만큼만 보이므로 주인공은 x=640~960 안에 둔다 -->
+    <svg class="hero-art" viewBox="0 48 1600 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="오후 햇살이 드는 벽돌 벽. 벽돌이 빠진 구멍으로 고양이 라떼가 내다본다">
+      <defs>
+        <pattern id="bricks" x="0" y="196" width="384" height="112" patternUnits="userSpaceOnUse">
+          <rect width="384" height="112" fill="#e2c09c"/>
+          <rect x="3.5" y="2.5" width="58.3" height="23.5" rx="3" fill="#cd8560"/>
+          <rect x="66.9" y="2.5" width="58.3" height="23.5" rx="3" fill="#d48f6b"/>
+          <rect x="130.9" y="3.1" width="58.5" height="22.9" rx="3" fill="#b96a4d"/>
+          <rect x="194.4" y="2.6" width="58.9" height="23.4" rx="3" fill="#b96a4d"/>
+          <rect x="258.1" y="3.1" width="59.4" height="22.9" rx="3" fill="#d48f6b"/>
+          <rect x="323.3" y="2.2" width="58.2" height="23.8" rx="3" fill="#dc9f7a"/>
+          <rect x="35.1" y="31" width="58.3" height="23" rx="3" fill="#dc9f7a"/>
+          <rect x="99.5" y="30.6" width="58.2" height="23.4" rx="3" fill="#dc9f7a"/>
+          <rect x="162.5" y="30.2" width="59.2" height="23.8" rx="3" fill="#b96a4d"/>
+          <rect x="226.5" y="31.5" width="58.9" height="22.5" rx="3" fill="#ca7f5b"/>
+          <rect x="291.4" y="30.1" width="58.3" height="23.9" rx="3" fill="#d48f6b"/>
+          <rect x="354.8" y="30.7" width="59" height="23.3" rx="3" fill="#c17353"/>
+          <rect x="-29.2" y="30.7" width="59" height="23.3" rx="3" fill="#c17353"/>
+          <rect x="2.1" y="58.6" width="59.6" height="23.4" rx="3" fill="#dc9f7a"/>
+          <rect x="67.5" y="58.8" width="58.3" height="23.2" rx="3" fill="#d48f6b"/>
+          <rect x="130.5" y="58.6" width="59.1" height="23.4" rx="3" fill="#ca7f5b"/>
+          <rect x="194.9" y="59" width="58.9" height="23" rx="3" fill="#d18a65"/>
+          <rect x="258.7" y="59.4" width="58.7" height="22.6" rx="3" fill="#dc9f7a"/>
+          <rect x="322.8" y="58.8" width="58.5" height="23.2" rx="3" fill="#d48f6b"/>
+          <rect x="34.6" y="87.1" width="59.1" height="22.9" rx="3" fill="#dc9f7a"/>
+          <rect x="98.6" y="86.5" width="59" height="23.5" rx="3" fill="#c17353"/>
+          <rect x="163.4" y="86.2" width="57.8" height="23.8" rx="3" fill="#b96a4d"/>
+          <rect x="226.7" y="86.2" width="59.2" height="23.8" rx="3" fill="#cd8560"/>
+          <rect x="290.4" y="87" width="59.5" height="23" rx="3" fill="#dc9f7a"/>
+          <rect x="354.9" y="86.2" width="58.2" height="23.8" rx="3" fill="#ca7f5b"/>
+          <rect x="-29.1" y="86.2" width="58.2" height="23.8" rx="3" fill="#ca7f5b"/>
+        </pattern>
+        <radialGradient id="sun">
+          <stop offset=".3" stop-color="#fffdf0"/>
+          <stop offset="1" stop-color="#ffe08a"/>
+        </radialGradient>
+        <radialGradient id="glow">
+          <stop offset=".2" stop-color="#fff3bd" stop-opacity=".9"/>
+          <stop offset=".55" stop-color="#fff0c0" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#fff0c0" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cloud" x2="0" y2="1">
+          <stop offset=".3" stop-color="#fff"/>
+          <stop offset="1" stop-color="#e3eef0"/>
+        </linearGradient>
+        <linearGradient id="wall-shade" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe2a6" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#8a4632" stop-opacity=".24"/>
+        </linearGradient>
+        <linearGradient id="beam" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3c9" stop-opacity=".6"/>
+          <stop offset="1" stop-color="#ffe9b0" stop-opacity=".08"/>
+        </linearGradient>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feGaussianBlur stdDeviation="1.5"/>
+          <feColorMatrix values="0 0 0 0 .36  0 0 0 0 .16  0 0 0 0 .12  0 0 0 .32 0"/>
+        </filter>
+        <radialGradient id="hole-shade" cx="800" cy="324" r="109" gradientUnits="userSpaceOnUse">
+          <stop offset=".74" stop-color="#3a1d14" stop-opacity="0"/>
+          <stop offset=".97" stop-color="#3a1d14"/>
+        </radialGradient>
+        <clipPath id="hole-clip"><path d="M736 224H864V252H896V280H928V308H896V336H928V364H896V392H864V420H736V392H704V364H672V336H704V308H672V280H704V252H736Z"/></clipPath>
+        <clipPath id="wall-clip"><rect y="178" width="1600" height="270"/></clipPath>
+        <path id="cloud-a" d="M0 40C18 38 24 27 43 29 50 11 80 5 97 19 111 7 139 11 146 27 167 21 184 31 195 38 206 40 216 42 226 45 192 51 152 47 120 51 80 55 38 49 0 40Z"/>
+        <path id="cloud-b" d="M0 26C16 25 22 15 37 18 47 5 71 6 79 18 94 12 108 19 113 25 122 26 131 27 140 30 116 35 90 31 68 34 44 36 20 33 0 26Z"/>
+        <path id="leaf" d="M0 0C-4-1-9 1-11 5-8 6-9 9-10 13-6 12-4 14 0 22 4 14 6 12 10 13 9 9 8 6 11 5 9 1 4-1 0 0Z"/>
+        <path id="shade-leaf" d="M0 0C7-9 22-10 34 0 22 9 7 8 0 0Z"/>
+        <g id="branch">
+          <path d="M20-6Q-90 20-190 90" fill="none" stroke="#5b2a1e" stroke-width="3"/>
+          <use href="#shade-leaf" transform="translate(0 0) rotate(122) scale(1.10)"/>
+          <use href="#shade-leaf" transform="translate(-14 2) rotate(220) scale(0.93)"/>
+          <use href="#shade-leaf" transform="translate(-27 4) rotate(99) scale(0.84)"/>
+          <use href="#shade-leaf" transform="translate(-41 8) rotate(200) scale(0.98)"/>
+          <use href="#shade-leaf" transform="translate(-54 11) rotate(103) scale(1.10)"/>
+          <use href="#shade-leaf" transform="translate(-68 16) rotate(217) scale(1.07)"/>
+          <use href="#shade-leaf" transform="translate(-81 21) rotate(107) scale(0.88)"/>
+          <use href="#shade-leaf" transform="translate(-95 28) rotate(194) scale(1.09)"/>
+          <use href="#shade-leaf" transform="translate(-109 34) rotate(97) scale(0.82)"/>
+          <use href="#shade-leaf" transform="translate(-122 42) rotate(209) scale(0.95)"/>
+          <use href="#shade-leaf" transform="translate(-136 50) rotate(102) scale(1.00)"/>
+          <use href="#shade-leaf" transform="translate(-149 59) rotate(207) scale(1.09)"/>
+          <use href="#shade-leaf" transform="translate(-163 69) rotate(94) scale(1.09)"/>
+          <use href="#shade-leaf" transform="translate(-176 79) rotate(189) scale(0.92)"/>
+          <use href="#shade-leaf" transform="translate(-190 90) rotate(95) scale(1.03)"/>
+        </g>
+        <g id="ivy">
+          <path d="M0 0Q12 30 0 62T3 106" fill="none" stroke="#4a3a22" stroke-width="1.5"/>
+          <use href="#leaf" transform="translate(-18 -1.8) rotate(-50) scale(0.67)" fill="#8aa04a"/>
+          <use href="#leaf" transform="translate(-11.9 0.3) rotate(-34) scale(0.68)" fill="#6f8a3d"/>
+          <use href="#leaf" transform="translate(-4.4 -1.7) rotate(-18) scale(0.69)" fill="#a3b159"/>
+          <use href="#leaf" transform="translate(0.8 -2.9) rotate(-2) scale(0.73)" fill="#5c7636"/>
+          <use href="#leaf" transform="translate(6.4 -2.1) rotate(14) scale(0.71)" fill="#8aa04a"/>
+          <use href="#leaf" transform="translate(14.5 -2.1) rotate(30) scale(0.63)" fill="#6f8a3d"/>
+          <use href="#leaf" transform="translate(18.7 -0.3) rotate(46) scale(0.71)" fill="#a3b159"/>
+          <use href="#leaf" transform="translate(2.8 10) rotate(-65) scale(0.71)" fill="#5c7636"/>
+          <use href="#leaf" transform="translate(4.6 18.5) rotate(55) scale(0.67)" fill="#8aa04a"/>
+          <use href="#leaf" transform="translate(5.8 27) rotate(-72) scale(0.61)" fill="#6f8a3d"/>
+          <use href="#leaf" transform="translate(6 35.5) rotate(54) scale(0.66)" fill="#a3b159"/>
+          <use href="#leaf" transform="translate(5.2 44) rotate(-69) scale(0.57)" fill="#5c7636"/>
+          <use href="#leaf" transform="translate(3.6 52.5) rotate(60) scale(0.66)" fill="#8aa04a"/>
+          <use href="#leaf" transform="translate(1.4 61) rotate(-64) scale(0.54)" fill="#6f8a3d"/>
+          <use href="#leaf" transform="translate(-1 69.5) rotate(66) scale(0.62)" fill="#a3b159"/>
+          <use href="#leaf" transform="translate(-3.3 78) rotate(-58) scale(0.59)" fill="#5c7636"/>
+          <use href="#leaf" transform="translate(-5 86.5) rotate(49) scale(0.55)" fill="#8aa04a"/>
+          <use href="#leaf" transform="translate(-5.9 95) rotate(-72) scale(0.56)" fill="#6f8a3d"/>
+          <use href="#leaf" transform="translate(-5.9 103.5) rotate(57) scale(0.44)" fill="#a3b159"/>
+        </g>
+      </defs>
+
+      <!-- 하늘: 오른쪽 위에 높이 뜬 해 -->
+      <g fill="url(#glow)">
+        <circle class="halo" cx="914" cy="44" r="120" opacity=".7"/>
+        <circle class="halo" cx="914" cy="44" r="84" opacity=".8"/>
+        <circle class="halo" cx="914" cy="44" r="58"/>
+      </g>
+      <circle cx="914" cy="44" r="30" fill="url(#sun)"/>
+      <g class="clouds" fill="url(#cloud)">
+        <use href="#cloud-a" transform="translate(618 82) scale(.75)"/>
+        <use href="#cloud-b" transform="translate(838 116)"/>
+        <use href="#cloud-b" transform="translate(1040 58) scale(.9)" opacity=".85"/>
+        <use href="#cloud-a" transform="translate(250 66) scale(1.1)"/>
+        <use href="#cloud-b" transform="translate(120 120)" opacity=".8"/>
+        <use href="#cloud-a" transform="translate(1360 58) scale(-1 1)"/>
+        <use href="#cloud-b" transform="translate(1400 112) scale(1.2)" opacity=".85"/>
+      </g>
+
+      <!-- 벽 -->
+      <rect y="196" width="1600" height="252" fill="url(#bricks)"/>
+      <rect y="196" width="1600" height="252" fill="url(#wall-shade)"/>
+      <rect y="178" width="1600" height="18" fill="#e3ab84"/>
+      <path d="M0 178H1600V182H0Z" fill="#fff4d6"/>
+      <path d="M0 196H1600V203H0Z" fill="#6b2f22" opacity=".28"/>
+
+      <!-- 벽에 비스듬히 드는 햇살과 살랑이는 나뭇잎 그림자 -->
+      <g clip-path="url(#wall-clip)">
+        <g class="sunbeam" fill="url(#beam)">
+          <path d="M330 178H450L316 448H196ZM480 178H520L386 448H346ZM760 178H880L746 448H626ZM910 178H960L826 448H776ZM1190 178H1310L1176 448H1056ZM1340 178H1380L1246 448H1206Z"/>
+        </g>
+        <g class="tree-shade" fill="#5b2a1e" opacity=".26">
+          <use href="#branch" transform="translate(1090 330) scale(.85)"/>
+          <use href="#branch" transform="translate(716 262) scale(.8)"/>
+          <use href="#branch" transform="translate(1330 230)"/>
+          <use href="#branch" transform="translate(420 290) scale(1.1)"/>
+          <use href="#branch" transform="translate(1580 280) scale(1.1)"/>
+          <use href="#branch" transform="translate(170 220) scale(.9)"/>
+        </g>
+      </g>
+
+      <!-- 벽돌이 한 장씩 빠진 구멍으로 내다보는 라떼. 구멍은 벽돌 한 칸(64x28)에 맞춤 -->
+      <g clip-path="url(#hole-clip)">
+        <image href="images/hero-latte.webp" x="690" y="214" width="220" height="220"/>
+        <rect x="672" y="224" width="256" height="196" fill="url(#hole-shade)"/>
+        <path d="M864 224h-6v28h6ZM736 224H864v7H736ZM896 252h-6v28h6ZM704 252H736v7H704ZM864 252H896v7H864ZM928 280h-6v28h6ZM672 280H704v7H672ZM896 280H928v7H896ZM896 308h-6v28h6ZM928 336h-6v28h6ZM672 336H704v7H672ZM896 336H928v7H896ZM896 364h-6v28h6ZM864 392h-6v28h6Z" fill="#5a2c1e"/>
+        <path d="M736 224h5v28h-5ZM704 252h5v28h-5ZM672 280h5v28h-5ZM704 308h5v28h-5ZM672 336h5v28h-5ZM704 364h5v28h-5ZM736 392h5v28h-5Z" fill="#c68a68"/>
+        <path d="M672 302H704V308H672ZM896 302H928V308H896ZM672 358H704V364H672ZM896 358H928V364H896ZM704 386H736V392H704ZM864 386H896V392H864ZM736 414H864V420H736Z" fill="#f0cba6"/>
+      </g>
+
+      <!-- 담쟁이와 그림자 -->
+      <g filter="url(#shadow)"><use href="#ivies" transform="translate(-7 9)"/></g>
+      <g id="ivies">
+        <use href="#ivy" transform="translate(655 176)"/>
+        <use href="#ivy" transform="translate(688 176) scale(-0.7 0.6)"/>
+        <use href="#ivy" transform="translate(935 176) scale(-1 0.85)"/>
+        <use href="#ivy" transform="translate(962 176) scale(0.8 1.1)"/>
+        <use href="#ivy" transform="translate(420 176) scale(1 0.9)"/>
+        <use href="#ivy" transform="translate(452 176) scale(-0.8 0.6)"/>
+        <use href="#ivy" transform="translate(1240 176) scale(-1 1)"/>
+        <use href="#ivy" transform="translate(1275 176) scale(0.9 0.7)"/>
+        <use href="#ivy" transform="translate(130 176) scale(1 1.1)"/>
+        <use href="#ivy" transform="translate(1450 176) scale(-1 0.9)"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+    <!-- 오늘의 소식: 내용이 생기면 hidden을 뗀다 (#10) -->
+    <section id="news" class="band-dark" aria-labelledby="news-title" hidden>
+      <h2 id="news-title">오늘의 소식</h2>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">오시는 길</h2>
+      <p class="pending">준비하고 있어요.</p>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">메뉴</h2>
+      <p class="pending">준비하고 있어요.</p>
+    </section>
+
+    <section id="cats" class="band-sun" aria-labelledby="cats-title">
+      <h2 id="cats-title">모카와 라떼</h2>
+      <p class="pending">준비하고 있어요.</p>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">손님 한마디</h2>
+      <p class="pending">준비하고 있어요.</p>
+    </section>
+  </main>
+</body>
+</html>

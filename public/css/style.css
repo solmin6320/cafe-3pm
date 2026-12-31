@@ -1,0 +1,130 @@
+/* 디자인 기준: 색, 글꼴, 글자 크기, 여백은 여기 값만 사용 */
+:root {
+  --cream: #fff8ec;      /* 바탕 */
+  --brown: #3b2a20;      /* 글자 */
+  --brown-soft: #6b5344; /* 보조 글자 */
+  --honey: #e9a23b;      /* 버튼 바탕, 장식 (크림 위 글자로 쓰면 흐려서 안 읽힘) */
+  --sun: #f9dda0;        /* 햇살, 강조 바탕 */
+  --sky-top: #a9d6ea;    /* 오후 세 시 하늘: 위, 가운데, 아래 */
+  --sky-mid: #d3eaee;
+  --sky-low: #fff1d0;
+
+  --font-title: "Gowun Dodum", "Pretendard Variable", sans-serif;
+  --font-body: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* rem: 핸드폰의 글자 크기 설정을 따라감 */
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-large: 1.25rem;
+  --text-h3: 1.5rem;
+  --text-h2: 2rem;
+  --text-h1: 3.75rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.75rem;
+  --content: 40rem;
+}
+
+/* 기본 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  background: linear-gradient(var(--sky-top) 12rem, transparent 0) no-repeat var(--cream); /* 네비게이션 바 뒤도 하늘색 */
+  color: var(--brown);
+  font: 400 var(--text-body) / 1.65 var(--font-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.25;
+}
+h1 { font-size: var(--text-h1); letter-spacing: -0.04em; }
+h2 { font-size: var(--text-h2); letter-spacing: -0.02em; margin-bottom: var(--space-3); }
+h3 { font-size: var(--text-h3); }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
+
+/* 배치: 핸드폰 우선. 넓은 화면에서는 내용만 가운데로 모음 */
+.hero-text, section {
+  padding: var(--space-4) max(var(--space-3), calc((100% - var(--content)) / 2));
+}
+
+.band-sun { background: var(--sun); }
+.band-dark { background: var(--brown); color: var(--cream); }
+.band-dark :focus-visible { outline-color: var(--cream); }
+
+/* 네비게이션 바 */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(100% - 1rem, var(--content));
+  margin: var(--space-1) auto 0;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgb(59 42 32 / 0.12);
+}
+.site-nav a {
+  flex: 1 0 auto;
+  padding: 0 0.375rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 3rem;
+  text-align: center;
+  text-decoration: none;
+}
+.site-nav a:hover { text-decoration: underline; }
+
+/* 한 줄로 들어갈 때만 위에 붙임. 글자를 크게 키운 핸드폰에서는 여러 줄이 되어 내용을 가리기 때문 */
+@media (min-width: 18em) {
+  html { scroll-padding-top: 4rem; }
+  .site-nav { position: sticky; top: var(--space-1); z-index: 2; }
+}
+
+/* 첫 화면: 글자는 밝은 하늘 위에, 벽은 화면 끝까지 */
+.hero { overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-mid) 36%, var(--sky-low) 62%); }
+.hero-text { position: relative; z-index: 1; padding-block: var(--space-3) 0; }
+.hero-text p { margin-top: var(--space-2); font-size: var(--text-large); }
+/* 25vw: 1600px보다 넓은 화면에서 그림 위쪽이 잘리지 않게 같이 키움 */
+.hero-art { width: 100%; height: max(400px, 25vw); overflow: visible; }
+
+/* 햇살의 아른거림 */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .halo { transform-origin: 914px 44px; animation: breathe 5s ease-in-out infinite alternate; }
+  .halo:nth-child(2) { animation-duration: 3.8s; }
+  .halo:nth-child(3) { animation-duration: 2.9s; }
+  .sunbeam { animation: glow 4.5s ease-in-out infinite alternate; }
+  .tree-shade { transform-origin: 1100px 0; animation: sway 6s ease-in-out infinite alternate; }
+  .clouds { animation: drift 40s ease-in-out infinite alternate; }
+}
+@keyframes breathe { from { transform: scale(0.88); } to { transform: scale(1.12); } }
+@keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes sway { from { transform: rotate(-0.8deg); } to { transform: rotate(1.2deg) translateX(4px); } }
+
+/* 공용 부품 */
+.button {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--honey);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pending { color: var(--brown-soft); }
