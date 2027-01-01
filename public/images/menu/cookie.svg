@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108">
+  <!-- 매일 맛이 바뀌어서 어떤 쿠키인지 물음표로 가림 -->
+  <g transform="translate(0 6)">
+    <path d="M60 16C69 13 76 18 82 22 90 26 95 33 95 42 99 50 97 58 93 65 90 75 81 80 72 83 63 88 54 86 46 83 36 81 29 74 27 65 22 57 23 48 26 40 27 30 35 24 43 21 48 16 54 15 60 16Z" fill="#dc9f58" fill-opacity="0.4" stroke="#fff8ec" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <path d="M48 40C48 25 73 25 73 40 73 50 60 49 60 60" fill="none" stroke="#fff8ec" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="60" cy="73" r="5" fill="#fff8ec"/>
+  </g>
+</svg>

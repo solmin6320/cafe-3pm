@@ -5,6 +5,8 @@
   --brown-soft: #6b5344; /* 보조 글자 */
   --honey: #e9a23b;      /* 버튼 바탕, 장식 (크림 위 글자로 쓰면 흐려서 안 읽힘) */
   --sun: #f9dda0;        /* 햇살, 강조 바탕 */
+  --berry: #c0303b;      /* 한정 표시 바탕 */
+  --hole: #683827;       /* 메뉴판에서 벽돌이 빠진 자리 (hole.svg와 같은 값) */
   --sky-top: #a9d6ea;    /* 오후 세 시 하늘: 위, 가운데, 아래 */
   --sky-mid: #d3eaee;
   --sky-low: #fff1d0;
@@ -25,6 +27,7 @@
   --space-3: 1.5rem;
   --space-4: 2.75rem;
   --content: 40rem;
+  --gutter: max(var(--space-3), calc((100% - var(--content)) / 2)); /* 화면 양옆 여백 */
 }
 
 /* 기본 */
@@ -56,7 +59,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* 배치: 핸드폰 우선. 넓은 화면에서는 내용만 가운데로 모음 */
 .hero-text, section {
-  padding: var(--space-4) max(var(--space-3), calc((100% - var(--content)) / 2));
+  padding: var(--space-4) var(--gutter);
 }
 
 .band-sun { background: var(--sun); }
@@ -113,6 +116,52 @@ button, input, textarea { font: inherit; color: inherit; }
 @keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
 @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 @keyframes sway { from { transform: rotate(-0.8deg); } to { transform: rotate(1.2deg) translateX(4px); } }
+
+/* 메뉴: 첫 화면처럼 벽돌이 한 장씩 빠진 자리에 메뉴가 하나씩 들어감 */
+#menu { container-type: inline-size; padding: var(--space-4) 0 0; }
+#menu h2 { padding-inline: var(--gutter); }
+/* 벽돌 무늬와 구멍이 어긋나지 않게 모든 크기를 벽돌 한 장(--brick)과 한 줄(--row)로 정함 */
+.menu-wall {
+  --cols: 1; /* 글자를 크게 키운 핸드폰은 한 열 */
+  --brick: min(100cqi / 5 / var(--cols), var(--content) / 15);
+  --row: calc(var(--brick) * 0.4375);
+  --shift: calc(var(--brick) / 2); /* 열이 홀수면 벽돌 반 장만큼 옮겨야 구멍과 맞음 */
+  display: grid;
+  grid-template-columns: repeat(var(--cols), calc(var(--brick) * 5));
+  grid-auto-rows: calc(var(--row) * 13);
+  row-gap: calc(var(--row) * 3);
+  justify-content: center;
+  padding: calc(var(--row) * 3) 0;
+  list-style: none;
+  background: url("../images/bricks.svg") calc(50% + var(--shift)) 0 / calc(var(--brick) * 6) calc(var(--row) * 4);
+}
+.menu-wall li {
+  display: grid;
+  place-content: start center;
+  justify-items: center;
+  padding-top: calc(var(--row) * 1.25);
+  background: url("../images/menu/hole.svg") 0 0 / 100% 100%;
+  color: var(--cream);
+  text-align: center;
+}
+.menu-wall img { width: auto; height: calc(var(--row) * 5.5); }
+.menu-wall h3 { font-size: min(1.375rem, var(--brick) * 0.575); }
+.menu-wall .price { font-size: min(var(--text-large), var(--brick) * 0.55); font-weight: 700; line-height: 1.4; }
+.menu-wall .tag {
+  padding: 0 0.5em;
+  border-radius: 1em;
+  background: var(--berry);
+  font-size: min(var(--text-small), var(--brick) * 0.5);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (min-width: 20em) {
+  .menu-wall { --cols: 2; --shift: 0px; }
+}
+@media (min-width: 36em) {
+  .menu-wall { --cols: 3; --shift: calc(var(--brick) / 2); }
+}
 
 /* 공용 부품 */
 .button {
