@@ -7,7 +7,8 @@
     "prepare": "git config core.hooksPath .githooks",
     "lint": "eslint .",
     "test": "node --test",
-    "security": "node scripts/security-check.mjs"
+    "security": "node scripts/security-check.mjs",
+    "rules": "node scripts/build-rules.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
