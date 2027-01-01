@@ -1,6 +1,7 @@
 // 손님 한마디: 포스트잇을 벽에 붙이고 최신순으로 보여 준다
-import { addDoc, collection, getDocs, limit, orderBy, query, serverTimestamp, startAfter } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js";
+import { addDoc, collection, doc, getDocs, increment, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js";
 import { db } from "./firebase.js";
+import { createHeart } from "./hearts.js";
 import { checkReview, clean, formatDate, LIMITS } from "./review-text.js";
 
 const PAGE = 6; // 한 번에 보여 주는 글 수 (컴퓨터에서 3장씩 두 줄)
@@ -30,7 +31,7 @@ function element(tag, className, text) {
   return node;
 }
 
-function createNote({ name, message }, date, order) {
+function createNote(id, { name, message, hearts }, date, order) {
   const note = element("li", "note", "");
   // 새 글이 위에 붙어도 이미 붙은 포스트잇의 색과 자리가 바뀌지 않게 순서를 기억한다
   note.dataset.tone = ((order % 3) + 3) % 3;
@@ -38,7 +39,9 @@ function createNote({ name, message }, date, order) {
   note.tabIndex = -1;
   const by = element("p", "note-by", "");
   by.append(element("b", "", name), element("span", "", date ? formatDate(date) : ""));
-  note.append(element("p", "note-message", message), by);
+  const foot = element("div", "note-foot", "");
+  foot.append(by, createHeart(id, hearts, (change) => updateDoc(doc(reviews, id), { hearts: increment(change) })));
+  note.append(element("p", "note-message", message), foot);
   return note;
 }
 
@@ -51,13 +54,13 @@ async function load() {
     const after = last ? [startAfter(last)] : [];
     const { docs } = await getDocs(query(reviews, orderBy("createdAt", "desc"), ...after, limit(PAGE + PEEK)));
     const page = docs.slice(0, PAGE);
-    const notes = page.filter((doc) => !shown.has(doc.id)).map((doc) => {
-      shown.add(doc.id);
-      return createNote(doc.data(), doc.data().createdAt?.toDate?.(), bottom++);
+    const notes = page.filter((review) => !shown.has(review.id)).map((review) => {
+      shown.add(review.id);
+      return createNote(review.id, review.data(), review.data().createdAt?.toDate?.(), bottom++);
     });
     list.append(...notes);
     const next = docs.slice(PAGE);
-    peek.replaceChildren(...next.map((doc, i) => createNote(doc.data(), doc.data().createdAt?.toDate?.(), bottom + i)));
+    peek.replaceChildren(...next.map((review, i) => createNote(review.id, review.data(), review.data().createdAt?.toDate?.(), bottom + i)));
     last = page.at(-1) ?? last;
     more.hidden = !next.length;
     more.textContent = "더보기";
@@ -102,7 +105,7 @@ form.addEventListener("submit", async (event) => {
     const { id } = await addDoc(reviews, { ...review, createdAt: serverTimestamp() });
     if (!shown.has(id)) {
       shown.add(id);
-      list.prepend(createNote(review, new Date(), --top));
+      list.prepend(createNote(id, review, new Date(), --top));
     }
     if (more.hidden) listStatus.textContent = "";
     form.reset();

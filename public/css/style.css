@@ -6,6 +6,7 @@
   --honey: #e9a23b;      /* 버튼 바탕, 장식 (크림 위 글자로 쓰면 흐려서 안 읽힘) */
   --sun: #f9dda0;        /* 햇살, 강조 바탕 */
   --berry: #c0303b;      /* 한정 표시 바탕 */
+  --pen-red: #cf2634;    /* 빨간 볼펜 (하트) */
   --hole: #683827;       /* 메뉴판에서 벽돌이 빠진 자리 (hole.svg와 같은 값) */
   --wood: #b47b45;       /* 입간판 나무 */
   --wood-dark: #96632f;
@@ -272,7 +273,28 @@ button, input, textarea { font: inherit; color: inherit; }
   transform: rotate(-2deg);
 }
 .note-message { line-height: 1.55; white-space: pre-line; }
-.note-by { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; font-size: var(--text-small); }
+.note-foot { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; }
+.note-by { display: grid; font-size: var(--text-small); }
+.note-problem { font-size: var(--text-small); font-weight: 600; line-height: 1.4; }
+
+/* 하트: 누르기 전에는 선만, 누르면 빨간 볼펜으로 대충 칠함 */
+.heart {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation; /* 빠르게 눌러도 화면이 확대되지 않음 */
+}
+.heart svg { width: 2.625rem; overflow: visible; fill: none; stroke: var(--brown-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.heart-fill { visibility: hidden; stroke-width: 1.97; }
+.heart[aria-pressed="true"] svg { stroke: var(--pen-red); }
+.heart[aria-pressed="true"] .heart-fill { visibility: visible; }
 
 /* 쓰는 포스트잇: 기울이면 줄이 깨져 보여서 반듯하게 둠 */
 .note-write {

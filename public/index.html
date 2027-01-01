@@ -296,6 +296,10 @@
           <button class="button" disabled>벽에 붙이기</button>
           <p id="review-status" role="status"></p>
         </form>
+        <!-- 볼펜으로 그린 하트. hearts.js가 포스트잇마다 하나씩 붙임. heart-fill은 누르면 보이는 칠한 선 -->
+        <template id="heart">
+          <button type="button" class="heart"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M23.5 14.5C19.5 5 7.5 4 5.2 13.8 3.2 23.5 13.5 31.5 24 40.2 33.5 32 44.8 23.5 43 13 41.2 4 29 4.2 22.3 16.5"/><path class="heart-fill" d="M12.2 7.6L5 15.8L16.4 9.3L6.6 19.5L21.4 9.8L8.3 22.9L31.2 8L11.1 26.4L37.5 7.4L13 30.3L42.5 10.3L15.1 33.6L43.6 13.7L20 35.6L42.3 19.8L22.3 38"/></svg><span></span></button>
+        </template>
         <ul id="review-list" class="notes" aria-label="손님들이 남긴 글"></ul>
         <div id="review-peek" class="note-peek" aria-hidden="true" inert></div>
         <p id="review-list-status" class="note-wall-status" role="status"></p>

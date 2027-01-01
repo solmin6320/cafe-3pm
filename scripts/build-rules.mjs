@@ -31,11 +31,20 @@ service cloud.firestore {
         && ${noneOf("rest", BAD_UNLESS_SAFE)};
     }
 
+    // 하트 수만 1 늘리거나 줄이는지. 하트가 생기기 전에 쓴 글은 0개로 본다
+    function isHeart(before, after) {
+      return after.diff(before).affectedKeys().hasOnly(['hearts'])
+        && after.hearts is int && after.hearts >= 0
+        && (after.hearts == before.get('hearts', 0) + 1 || after.hearts == before.get('hearts', 0) - 1);
+    }
+
     // 손님 한마디
     match /reviews/{review} {
       allow read: if true;
-      allow create: if isDecent(request.resource.data.name) && isDecent(request.resource.data.message);
-      allow update, delete: if false;
+      allow create: if !('hearts' in request.resource.data)
+        && isDecent(request.resource.data.name) && isDecent(request.resource.data.message);
+      allow update: if isHeart(resource.data, request.resource.data);
+      allow delete: if false;
     }
   }
 }
