@@ -110,7 +110,8 @@ form.addEventListener("submit", async (event) => {
     showFormStatus("벽에 붙였어요. 고마워요!");
   } catch (error) {
     console.error(error);
-    showFormStatus("붙이지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", true);
+    const refused = error.code === "permission-denied"; // 보안 규칙이 막은 글
+    showFormStatus(refused ? "이 글은 붙일 수 없어요. 쓴 말을 고쳐 주세요." : "붙이지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", true);
   } finally {
     submit.disabled = false;
   }

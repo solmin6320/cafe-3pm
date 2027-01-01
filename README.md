@@ -147,6 +147,7 @@ createdAt: serverTimestamp()
 npm run lint       # 코드 검사
 npm test           # 테스트
 npm run security   # 보안 검사
+npm run rules      # 욕설 목록을 고친 뒤 firestore.rules 다시 만들기
 scripts/check.sh run                     # 자동 검사 한 번에 실행
 node scripts/list-ready.mjs              # 시작할 수 있는 이슈 보기
 scripts/board.sh status 5                # 카드 위치 확인
