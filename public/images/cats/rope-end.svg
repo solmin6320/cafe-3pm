@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="110" viewBox="0 0 80 110">
+  <!-- 밧줄 끝의 매듭과 술 -->
+  <path fill="none" stroke="#8a6a38" stroke-width="3.5" stroke-linecap="round" d="M40 46Q31 68 15 87M40 46Q35 68 25 91M40 46Q38 68 35 94M40 46Q42 68 45 94M40 46Q45 68 55 91M40 46Q49 68 65 87"/>
+  <path fill="#8a6a38" d="M24.5-2h31v10h-31z"/><path fill="#cda869" d="M28-2h24v10H28z"/>
+  <g fill="none" stroke-linecap="round"><path stroke="#8a6a38" stroke-width="25" d="M25 17Q40 25 56 15M25 36Q40 44 56 34"/><path stroke="#cda869" stroke-width="18" d="M25 17Q40 25 56 15M25 36Q40 44 56 34"/></g>
+</svg>

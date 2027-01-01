@@ -9,6 +9,8 @@
   --hole: #683827;       /* 메뉴판에서 벽돌이 빠진 자리 (hole.svg와 같은 값) */
   --wood: #b47b45;       /* 입간판 나무 */
   --wood-dark: #96632f;
+  --mocha: #5a301c;      /* 단체 사진 이름표 (names.svg와 같은 값) */
+  --latte: #f4cf97;
   --note: #fffdf4;       /* 쓰는 포스트잇 */
   --note-yellow: #fbe38e;
   --note-pink: #ffd3c2;
@@ -199,7 +201,7 @@ button, input, textarea { font: inherit; color: inherit; }
   grid-auto-rows: calc(var(--row) * 13);
   row-gap: calc(var(--row) * 3);
   justify-content: center;
-  padding: calc(var(--row) * 3) 0;
+  padding: calc(var(--row) * 3) 0 calc(var(--row) * 5); /* 아래는 모카와 라떼의 밧줄을 거는 못 자리 */
   list-style: none;
   background: url("../images/bricks.svg") calc(50% + var(--shift)) 0 / calc(var(--brick) * 6) calc(var(--row) * 4);
 }
@@ -229,6 +231,100 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 @media (min-width: 36em) {
   .menu-wall { --cols: 3; --shift: calc(var(--brick) / 2); }
+}
+
+/* 모카와 라떼: 벽돌의 못에 건 밧줄에 명찰 두 장과 단체 사진을 집게로 집어 둠 */
+#cats {
+  --rope: max(1.4rem, 12.2rem - 50vw); /* 화면 가운데에서 밧줄까지. 좁은 화면에서는 제목을 피해 옆으로 감 */
+  position: relative;
+  z-index: 0;
+  padding-top: 1.8rem;
+  padding-bottom: 5.1rem;
+}
+/* 밧줄 하나: 위에 못과 고리, 가운데는 이어지는 밧줄, 아래에 매듭 */
+#cats::before, .badges li::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -4.47rem; /* 못은 위쪽 벽돌에 박힘 */
+  bottom: 0.97rem;
+  left: calc(50% + var(--rope) - 1.4rem);
+  width: 2.8rem;
+  padding: 4.4rem 0 1.4rem;
+  background:
+    url("../images/cats/nail.svg") 50% 0 / auto 5.47rem no-repeat border-box,
+    url("../images/cats/rope-end.svg") 50% 100% / auto 1.53rem no-repeat border-box,
+    url("../images/cats/rope.svg") 50% 0 / 1.5rem 15rem repeat-y content-box;
+  pointer-events: none;
+}
+#cats h2 { margin-bottom: -0.15rem; }
+#cats img { width: 100%; height: auto; }
+
+.badges { display: grid; gap: 1rem; padding: 0; list-style: none; }
+.badges li, .cats-together { --tilt: -1.6deg; position: relative; padding-top: 3.8rem; }
+.badges li { --shift: 1.2rem; }
+.badges li + li { --shift: -0.6rem; --tilt: 1.4deg; }
+.badges li::after { display: none; } /* 핸드폰은 밧줄 하나에 모두 걸림 */
+/* 나무 집게 */
+.badges li::before, .cats-together::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% + var(--rope) - 1.33rem);
+  width: 2.66rem;
+  height: 6.33rem;
+  background: url("../images/cats/pin.svg") 0 0 / 100% 100%;
+  transform: rotate(calc(var(--tilt) * 1.6));
+  transform-origin: 50% 0;
+}
+.badge, .print {
+  background: var(--note);
+  box-shadow: 0 2px 2px rgb(59 42 32 / 0.12), 0 10px 18px -6px rgb(59 42 32 / 0.4);
+  transform: rotate(var(--tilt));
+}
+.badge {
+  position: relative;
+  left: var(--shift);
+  width: min(18.1rem, 88%);
+  margin-inline: auto;
+  padding: 2.8rem 1.25rem 1.5rem;
+  border-radius: 0.8rem;
+}
+.badge img { border-radius: 0.5rem; }
+.badge h3 { margin-top: 1.1rem; font-size: var(--text-h2); line-height: 1.2; }
+.badge dt { margin-top: 0.5rem; color: var(--brown-soft); font-size: var(--text-small); line-height: 1.35; }
+.badge dd { font-weight: 700; line-height: 1.4; }
+
+.cats-together { --tilt: -1deg; margin-top: 1rem; }
+.print { max-width: 26.3rem; margin-inline: auto; padding: 3.1rem 0.8rem 1.4rem; }
+.photo { container-type: inline-size; position: relative; }
+.name-lines { position: absolute; inset: 0; }
+/* 이름표: 글자 크기가 사진 크기를 따라가서 점선과 어긋나지 않음 */
+.name {
+  position: absolute;
+  padding: 0.15em 0.75em;
+  border: 0.12em solid;
+  border-radius: 2em;
+  font-size: max(var(--text-small), 5.3cqi);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.name-latte { top: 12.7%; left: 11.5%; border-color: var(--mocha); background: var(--latte); }
+.name-mocha { top: 92%; left: 76.8%; border-color: var(--cream); background: var(--mocha); color: var(--cream); }
+
+/* 넓은 화면: 밧줄 세 개. 명찰은 양옆 밧줄에, 단체 사진은 가운데 긴 밧줄에. 전체 너비는 메뉴판과 같음 */
+@media (min-width: 44em) {
+  #cats { --rope: 0.1rem; padding-bottom: 6.2rem; }
+  #cats::before { bottom: 3.1rem; }
+  .badges { grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  .badges li { --rope: 2.75rem; --shift: -0.2rem; --drop: 0rem; margin-top: var(--drop); }
+  .badges li + li { --rope: 0.9rem; --shift: 0.7rem; --drop: 1.8rem; }
+  .badges li::after { display: block; top: calc(-8.62rem - var(--drop)); bottom: -4.4rem; }
+  .badge { width: 17.7rem; margin-inline: calc(50% - 8.85rem); }
+  .cats-together { margin-top: 1.75rem; }
 }
 
 /* 손님 한마디: 벽돌 벽 맨 위의 빈 포스트잇에 쓰면 아래에 붙음 */
@@ -375,4 +471,3 @@ a.button { display: grid; place-content: center; text-align: center; text-decora
 .button:disabled { opacity: 0.6; cursor: default; }
 [hidden] { display: none !important; } /* .button의 display보다 우선 */
 
-.pending { color: var(--brown-soft); }

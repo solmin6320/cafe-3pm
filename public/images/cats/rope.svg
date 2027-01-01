@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="240" viewBox="0 0 24 240">
+  <!-- 세로로 이어 붙이는 밧줄 -->
+  <defs>
+    <linearGradient id="s"><stop stop-color="#3b2a20" stop-opacity=".28"/><stop offset="1" stop-color="#3b2a20" stop-opacity="0"/></linearGradient>
+    <pattern id="t" x="8.5" width="7" height="6" patternUnits="userSpaceOnUse"><path fill="#cda869" d="M0 0h7v6H0z"/><path d="M0-5 7 0M0 1 7 6M0 7 7 12" stroke="#8a6a38"/></pattern>
+  </defs>
+  <path fill="url(#s)" d="M15 0h5v240h-5z"/>
+  <path fill="url(#t)" d="M8.5 0h7v240h-7z"/>
+  <path fill="none" stroke="#8a6a38" stroke-width=".8" d="M8.8 0v240M15.2 0v240"/>
+</svg>
