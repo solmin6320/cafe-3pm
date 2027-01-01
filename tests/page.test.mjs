@@ -50,6 +50,6 @@ test("본문 글자는 18px 이상, 가장 작은 글자도 16px 이상이다", 
 });
 
 test("글자와 바탕의 명암비가 4.5 이상이다", () => {
-  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"], ["cream", "hole"], ["cream", "berry"]])
+  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"], ["cream", "hole"], ["cream", "berry"], ["brown", "note"], ["brown-soft", "note"], ["berry", "note"], ["brown", "note-yellow"], ["brown", "note-pink"], ["brown", "note-green"]])
     assert.ok(contrast(color(text), color(back)) >= 4.5, `${text} / ${back}`);
 });
