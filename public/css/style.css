@@ -7,6 +7,8 @@
   --sun: #f9dda0;        /* 햇살, 강조 바탕 */
   --berry: #c0303b;      /* 한정 표시 바탕 */
   --hole: #683827;       /* 메뉴판에서 벽돌이 빠진 자리 (hole.svg와 같은 값) */
+  --wood: #b47b45;       /* 입간판 나무 */
+  --wood-dark: #96632f;
   --note: #fffdf4;       /* 쓰는 포스트잇 */
   --note-yellow: #fbe38e;
   --note-pink: #ffd3c2;
@@ -127,6 +129,61 @@ button, input, textarea { font: inherit; color: inherit; }
 @keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
 @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 @keyframes sway { from { transform: rotate(-0.8deg); } to { transform: rotate(1.2deg) translateX(4px); } }
+
+/* 가게 정보: 칠판 입간판과 지도. 넓은 화면에서는 나란히 */
+.about { display: grid; gap: var(--space-4); }
+.stand {
+  position: relative;
+  width: min(100%, 21rem);
+  margin: 0 auto 2rem; /* 아래는 다리 길이 */
+  padding: 0.8rem;
+  border: 2px solid var(--wood-dark);
+  border-radius: 0.5rem;
+  background: var(--wood);
+}
+.stand::before, .stand::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 1.3rem;
+  width: 1rem;
+  height: 2rem;
+  background: var(--wood-dark);
+  transform: skewX(8deg);
+}
+.stand::after { right: 1.3rem; left: auto; transform: skewX(-8deg); }
+.board {
+  padding: var(--space-3) var(--space-2);
+  border-radius: 0.2rem;
+  background: var(--brown);
+  color: var(--cream);
+  text-align: center;
+}
+.board svg {
+  width: 4.6rem;
+  margin: 0 auto var(--space-1);
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.board h3 { font-size: 1.75rem; }
+.board dl { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 2px dashed rgb(255 248 236 / 0.4); }
+.board dt { color: var(--sun); font-size: var(--text-small); }
+.board dd { font-family: var(--font-title); font-size: 1.3rem; line-height: 1.35; }
+.board dd + dt { margin-top: var(--space-1); }
+.board dd span { display: inline-block; } /* "오전 10시부터"와 "오후 9시까지" 사이에서만 줄이 바뀜 */
+.way { display: grid; gap: var(--space-2); align-content: center; }
+.map { aspect-ratio: 16 / 10; border-radius: 0.5rem; background: rgb(107 83 68 / 0.12); }
+.map a { display: grid; place-items: center; height: 100%; }
+/* 카카오가 그림에 직접 적는 크기보다 우선해야 화면을 돌려도 칸에 맞음 */
+.map img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.address { font-size: var(--text-large); font-weight: 600; line-height: 1.45; }
+
+@media (min-width: 44em) {
+  .about { grid-template-columns: 18rem 1fr; gap: 2.25rem; }
+}
 
 /* 메뉴: 첫 화면처럼 벽돌이 한 장씩 빠진 자리에 메뉴가 하나씩 들어감 */
 #menu { container-type: inline-size; padding: var(--space-4) 0 0; }
@@ -314,6 +371,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   cursor: pointer;
 }
+a.button { display: grid; place-content: center; text-align: center; text-decoration: none; }
 .button:disabled { opacity: 0.6; cursor: default; }
 [hidden] { display: none !important; } /* .button의 display보다 우선 */
 

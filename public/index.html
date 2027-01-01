@@ -17,7 +17,7 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="페이지 안에서 이동">
-    <a href="#about">오시는 길</a>
+    <a href="#about">가게 정보</a>
     <a href="#menu">메뉴</a>
     <a href="#cats">모카와 라떼</a>
     <a href="#reviews">손님 한마디</a>
@@ -214,8 +214,29 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">오시는 길</h2>
-      <p class="pending">준비하고 있어요.</p>
+      <h2 id="about-title">가게 정보</h2>
+      <div class="about">
+        <div class="stand">
+          <div class="board">
+            <svg viewBox="0 0 90 70" aria-hidden="true"><path d="M20 32h42c0 17-7 28-21 28S20 49 20 32zM62 36c12-3 14 14-3 14M12 65h58M31 23c-4-6 4-8 0-15M42 23c-4-6 4-8 0-15M53 23c-4-6 4-8 0-15"/></svg>
+            <h3>카페 ‘오후 세 시’</h3>
+            <dl>
+              <dt>여는 날</dt>
+              <dd>화요일부터 일요일까지</dd>
+              <dt>여는 시간</dt>
+              <dd><span>오전 10시부터</span> <span>오후 9시까지</span></dd>
+              <dt>쉬는 날</dt>
+              <dd>월요일</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="way">
+          <!-- map.js가 링크를 지도 사진으로 바꿈 -->
+          <div id="map" class="map"><a href="https://map.kakao.com/link/map/카페%20오후%20세%20시,37.4354643,127.1471201">카카오맵에서 위치 보기</a></div>
+          <p class="address">학교 정문 건너편 편의점 옆 1층</p>
+          <a class="button" href="tel:01000000000">전화 걸기 010-0000-0000</a>
+        </div>
+      </div>
     </section>
 
     <section id="menu" aria-labelledby="menu-title">
