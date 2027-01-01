@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="880" viewBox="-40 0 370 880">
+  <!-- 나무 집게 -->
+  <defs>
+    <linearGradient id="w"><stop stop-color="#d9a263"/><stop offset=".6" stop-color="#d39a5b"/><stop offset="1" stop-color="#bf8345"/></linearGradient>
+    <linearGradient id="k"><stop stop-color="#8a5c2a"/><stop offset=".75" stop-color="#704517"/><stop offset="1" stop-color="#5a3510"/></linearGradient>
+    <linearGradient id="m" x2="0" y2="1"><stop stop-color="#8b9090"/><stop offset=".45" stop-color="#f4f4f2"/><stop offset="1" stop-color="#777c7c"/></linearGradient>
+    <filter id="b" x="-40%" y="-20%" width="190%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <path fill="#3b2a20" opacity=".4" filter="url(#b)" d="M80 560h195v275H80z"/>
+  <path fill="url(#k)" d="M98 30Q98 6 122 6H240Q262 6 262 30V530H98z"/>
+  <path fill="#cda869" d="M116 0h58v110h-58z"/><path fill="none" stroke="#8a6a38" stroke-width="9" d="M118 -22L172 16M118 26L172 64M118 74L172 112"/><path fill="none" stroke="#8a6a38" stroke-width="7" d="M117 0v110M173 0v110"/>
+  <path fill="#a5692f" d="M200 88 238 104V776L206 812z"/>
+  <path fill="url(#w)" d="M32 112Q32 78 62 78H180Q206 78 206 112V784H32z"/>
+  <path fill="#e5b47d" d="M32 124V112Q32 78 62 78H180Q206 78 206 112V124z"/>
+  <path fill="#a86e35" d="M32 784H206L184 812H56z"/>
+  <g fill="none" stroke="#a5713a" stroke-width="7" stroke-linecap="round"><path d="M70 146C66 230 82 290 74 380M118 136C112 230 130 300 120 386M166 146C160 230 172 290 164 376"/><path d="M118 540C112 620 124 690 116 776M66 656C62 700 72 740 66 776M164 646C158 690 168 720 162 766"/></g>
+  <path stroke="#8f5a27" stroke-width="13" d="M32 594H206"/><path stroke="#efc795" stroke-width="6" d="M32 606H206"/>
+  <path fill="none" stroke="#737878" stroke-width="19" stroke-linecap="round" d="M40 426Q4 426 4 451Q4 476 40 476"/>
+  <path fill="url(#m)" d="M26 414H222V438H26zM26 464H222V488H26z"/>
+  <ellipse cx="226" cy="451" rx="30" ry="56" fill="#767b7b"/><ellipse cx="258" cy="451" rx="42" ry="57" fill="#c9cccb"/><ellipse cx="262" cy="451" rx="31" ry="47" fill="#a9adad"/><ellipse cx="266" cy="451" rx="26" ry="42" fill="#d9dbd9"/><ellipse cx="268" cy="451" rx="14" ry="34" fill="#6f7474"/>
+</svg>

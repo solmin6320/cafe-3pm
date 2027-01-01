@@ -68,6 +68,20 @@ test("메뉴 6개의 이름, 가격, 겨울 한정 표시가 의뢰서와 같다
   ]);
 });
 
+test("모카와 라떼의 사진과 소개가 서로 바뀌지 않았고, 마지막에 단체 사진이 나온다", () => {
+  const cats = html.match(/<section id="cats"[\s\S]*?<\/section>/)[0];
+  const [mocha, latte] = [...cats.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  for (const [card, ...parts] of [
+    [mocha, "images/cats/mocha.webp", "<h3>모카</h3>", "무릎 위", "먼저 맞이하는 환영 담당"],
+    [latte, "images/cats/latte.webp", "<h3>라떼</h3>", "창가에서 햇빛 쬐기", "낯을 많이 가려요"],
+  ]) for (const part of parts) assert.ok(card.includes(part), part);
+  const photos = [...cats.matchAll(/<img src="([^"]+)" alt="([^"]+)"/g)];
+  assert.deepEqual(photos.map((m) => m[1]), ["images/cats/mocha.webp", "images/cats/latte.webp", "images/cats/together.webp"]);
+  for (const [i, names] of [["모카"], ["라떼"], ["모카", "라떼"]].entries())
+    for (const name of names) assert.ok(photos[i][2].includes(name), name);
+  for (const [name, label] of [["latte", "라떼"], ["mocha", "모카"]]) assert.match(cats, new RegExp(`class="name name-${name}"[^>]*>${label}<`));
+});
+
 test("본문 글자는 18px 이상, 가장 작은 글자도 16px 이상이다", () => {
   const rem = (name) => Number(css.match(new RegExp(`--${name}: ([\\d.]+)rem`))[1]);
   assert.ok(rem("text-body") * 16 >= 18);
@@ -75,6 +89,6 @@ test("본문 글자는 18px 이상, 가장 작은 글자도 16px 이상이다", 
 });
 
 test("글자와 바탕의 명암비가 4.5 이상이다", () => {
-  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"], ["cream", "hole"], ["cream", "berry"], ["brown", "note"], ["brown-soft", "note"], ["berry", "note"], ["brown", "note-yellow"], ["brown", "note-pink"], ["brown", "note-green"]])
+  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"], ["cream", "hole"], ["cream", "berry"], ["brown", "note"], ["brown-soft", "note"], ["berry", "note"], ["brown", "note-yellow"], ["brown", "note-pink"], ["brown", "note-green"], ["brown", "latte"], ["cream", "mocha"]])
     assert.ok(contrast(color(text), color(back)) >= 4.5, `${text} / ${back}`);
 });
