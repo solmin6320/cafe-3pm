@@ -97,7 +97,14 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* 첫 화면: 글자는 밝은 하늘 위에, 벽은 화면 끝까지 */
 .hero { overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-mid) 36%, var(--sky-low) 62%); }
-.hero-text { position: relative; z-index: 1; padding-block: var(--space-3) 0; }
+.hero-text { position: relative; z-index: 1; padding-block: var(--space-2) var(--space-1); text-align: center; }
+/* 로고와 구름: 그림이 아니라 시계의 중심을 제목 가운데에 맞춤 */
+.logo-box { --w: min(12.5rem, 60%); position: relative; left: calc(var(--w) * 0.076); width: var(--w); margin: 0 auto 1.9rem; }
+.logo { width: 100%; height: auto; }
+.cloud-bed, .cloud-side { position: absolute; z-index: -1; max-width: none; }
+.cloud-bed { bottom: -21%; left: -28%; width: 158%; }
+.cloud-side { top: 20%; left: -62%; width: 62%; }
+@media (min-width: 36em) { .cloud-side { left: -125%; width: 85%; } }
 .hero-text p { margin-top: var(--space-2); font-size: var(--text-large); }
 /* 25vw: 1600px보다 넓은 화면에서 그림 위쪽이 잘리지 않게 같이 키움 */
 .hero-art { width: 100%; height: max(400px, 25vw); overflow: visible; }
