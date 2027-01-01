@@ -28,6 +28,12 @@ test("페이지가 쓰는 CSS와 JS 파일이 있다", () => {
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
 });
 
+test("첫 화면 제목 위에 로고가 있고 탭 아이콘이 있다", () => {
+  assert.match(html, /<img class="logo" src="images\/logo\.svg"[^>]* alt="[^"]+">\s*<\/div>\s*<h1>/);
+  assert.match(html, /<link rel="icon" href="images\/icon\.png"/);
+  assert.match(html, /<link rel="apple-touch-icon" href="images\/icon\.png">/);
+});
+
 test("네비게이션 바의 링크가 모두 있는 칸으로 간다", () => {
   const links = [...html.match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, ["about", "menu", "cats", "reviews"]);
