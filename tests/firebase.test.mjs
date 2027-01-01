@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
@@ -19,7 +19,8 @@ test("화면이 연결하는 프로젝트와 배포하는 프로젝트가 같다
 });
 
 test("Firebase SDK는 모두 같은 버전을 쓴다", () => {
-  const versions = [...code.matchAll(/firebasejs\/([\d.]+)\//g)].map((m) => m[1]);
+  const all = readdirSync(join(root, "public/js")).map((file) => read(`public/js/${file}`)).join("\n");
+  const versions = [...all.matchAll(/firebasejs\/([\d.]+)\//g)].map((m) => m[1]);
   assert.ok(versions.length >= 2);
   assert.equal(new Set(versions).size, 1);
 });

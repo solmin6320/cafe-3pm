@@ -7,6 +7,10 @@
   --sun: #f9dda0;        /* 햇살, 강조 바탕 */
   --berry: #c0303b;      /* 한정 표시 바탕 */
   --hole: #683827;       /* 메뉴판에서 벽돌이 빠진 자리 (hole.svg와 같은 값) */
+  --note: #fffdf4;       /* 쓰는 포스트잇 */
+  --note-yellow: #fbe38e;
+  --note-pink: #ffd3c2;
+  --note-green: #d5e8cf;
   --sky-top: #a9d6ea;    /* 오후 세 시 하늘: 위, 가운데, 아래 */
   --sky-mid: #d3eaee;
   --sky-low: #fff1d0;
@@ -170,6 +174,134 @@ button, input, textarea { font: inherit; color: inherit; }
   .menu-wall { --cols: 3; --shift: calc(var(--brick) / 2); }
 }
 
+/* 손님 한마디: 벽돌 벽 맨 위의 빈 포스트잇에 쓰면 아래에 붙음 */
+#reviews { padding: var(--space-4) 0 0; }
+#reviews h2, .reviews-lead { padding-inline: var(--gutter); }
+.note-wall {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  margin-top: var(--space-3);
+  padding: 3rem var(--gutter) 4rem;
+  background: url("../images/bricks.svg") 50% 0 / 16.2rem 4.725rem;
+}
+.notes { display: grid; gap: 2.25rem; padding: 0; list-style: none; }
+.notes:empty { display: none; }
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 86%;
+  padding: 1.25rem 1.125rem 0.875rem;
+  background: var(--note-yellow);
+  box-shadow: 0 1px 1px rgb(59 42 32 / 0.25), 0 10px 16px -6px rgb(59 42 32 / 0.5);
+  transform: rotate(-1.4deg);
+}
+.note[data-tone="1"] { background: var(--note-pink); }
+.note[data-tone="2"] { background: var(--note-green); }
+.note[data-side="1"] { justify-self: end; transform: rotate(1.2deg); }
+/* 테이프 */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: calc(50% - 2.75rem);
+  width: 5.5rem;
+  height: 1.6rem;
+  background: rgb(255 250 235 / 0.72);
+  box-shadow: 0 1px 2px rgb(59 42 32 / 0.2);
+  transform: rotate(-2deg);
+}
+.note-message { line-height: 1.55; white-space: pre-line; }
+.note-by { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; font-size: var(--text-small); }
+
+/* 쓰는 포스트잇: 기울이면 줄이 깨져 보여서 반듯하게 둠 */
+.note-write {
+  --line: 2.1rem;
+  justify-self: center;
+  width: 100%;
+  max-width: 27rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  background: var(--note);
+  transform: none;
+}
+.note-write label { font-weight: 600; }
+.note-write textarea, .note-write input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: var(--line);
+}
+.note-write textarea {
+  display: block;
+  max-height: calc(var(--line) * 10);
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 2px), rgb(107 83 68 / 0.3) 0 var(--line)) local;
+  resize: none;
+  field-sizing: content; /* 글이 길어지면 줄도 늘어남 */
+  min-height: calc(var(--line) * 4);
+}
+.note-write ::placeholder { color: var(--brown-soft); opacity: 1; }
+.note-name { display: flex; align-items: baseline; gap: 0.75rem; }
+.note-name label { flex: none; }
+.note-name input { border-bottom: 2px solid var(--brown-soft); }
+.note-count { margin-top: -0.5rem; font-size: var(--text-small); text-align: right; }
+.note-write .is-error { color: var(--berry); font-weight: 600; }
+.note-write [role="status"]:empty, .note-wall-status:empty { display: none; }
+
+.note-wall-status { justify-self: center; padding: var(--space-1) var(--space-2); background: var(--note); text-align: center; }
+#review-more { justify-self: center; max-width: 16rem; }
+
+/* 더보기: 다음 글(핸드폰 1장, 컴퓨터 3장)이 그늘에 잠기고, 벽도 아래로 갈수록 그늘짐 */
+.note-peek { display: grid; margin: -0.75rem 0 -2.5rem; }
+.note-peek:empty, .note-peek .note:nth-child(n + 2) { display: none; }
+.note-peek .note-message { display: -webkit-box; min-height: 2lh; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.note-wall:has(.note-peek:not(:empty))::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 17.25rem;
+  background: linear-gradient(rgb(58 36 32 / 0), rgb(58 36 32 / 0.3) 10%, rgb(58 36 32 / 0.68) 26%, rgb(58 36 32 / 0.88) 52%, rgb(58 36 32 / 0.96));
+  mix-blend-mode: multiply; /* 벽돌과 포스트잇의 색이 남은 채 어두워져 그늘처럼 보임 */
+  pointer-events: none;
+}
+.note-wall-status, #review-more { position: relative; z-index: 1; }
+/* 그늘 위에서는 상자 없이 글자와 화살표만 */
+.note-peek:not(:empty) ~ #review-more {
+  display: grid;
+  justify-items: center;
+  width: auto;
+  min-width: 10rem;
+  background: none;
+  color: var(--cream);
+  font-size: 1.125rem;
+}
+.note-peek:not(:empty) ~ #review-more::after {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.note-peek:not(:empty) ~ #review-more:focus-visible { outline-color: var(--cream); }
+/* 핸드폰: 글자와 화살표 근처를 눌러도 더보기가 됨 */
+@media (max-width: 43.99em) {
+  .note-peek:not(:empty) ~ #review-more { min-width: 8.5rem; }
+  .note-peek:not(:empty) ~ #review-more::before { content: ""; position: absolute; inset: -0.5rem 0; }
+}
+
+@media (min-width: 44em) {
+  .notes, .note-peek { grid-template-columns: repeat(3, 1fr); gap: 2.75rem 1.75rem; }
+  .notes { align-items: start; }
+  .notes .note { width: auto; min-height: 11rem; justify-self: stretch; }
+  .note-peek .note:nth-child(n) { display: flex; width: auto; justify-self: stretch; }
+}
+
 /* 공용 부품 */
 .button {
   display: block;
@@ -182,5 +314,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   cursor: pointer;
 }
+.button:disabled { opacity: 0.6; cursor: default; }
+[hidden] { display: none !important; } /* .button의 display보다 우선 */
 
 .pending { color: var(--brown-soft); }

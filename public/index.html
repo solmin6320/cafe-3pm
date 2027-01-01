@@ -262,7 +262,24 @@
 
     <section id="reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">손님 한마디</h2>
-      <p class="pending">준비하고 있어요.</p>
+      <p class="reviews-lead">빈 포스트잇에 써서 벽에 붙여 주세요.</p>
+      <div class="note-wall">
+        <form id="review-form" class="note note-write" novalidate>
+          <label for="review-message">한마디</label>
+          <textarea id="review-message" rows="4" placeholder="여기에 써 주세요" aria-describedby="review-count review-status"></textarea>
+          <p id="review-count" class="note-count">0 / 200자</p>
+          <div class="note-name">
+            <label for="review-name">이름</label>
+            <input id="review-name" autocomplete="nickname" placeholder="10자까지" aria-describedby="review-status">
+          </div>
+          <button class="button" disabled>벽에 붙이기</button>
+          <p id="review-status" role="status"></p>
+        </form>
+        <ul id="review-list" class="notes" aria-label="손님들이 남긴 글"></ul>
+        <div id="review-peek" class="note-peek" aria-hidden="true" inert></div>
+        <p id="review-list-status" class="note-wall-status" role="status"></p>
+        <button id="review-more" class="button" type="button" hidden>더보기</button>
+      </div>
     </section>
   </main>
 </body>
