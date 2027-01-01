@@ -23,6 +23,7 @@ test("핸드폰 너비에 맞추는 viewport 설정이 있다", () =>
 
 test("페이지가 쓰는 CSS와 JS 파일이 있다", () => {
   const files = [...html.matchAll(/(?:href|src)="((?!https?:|#)[^"]+)"/g)].map((m) => m[1]);
+  files.push(...[...css.matchAll(/url\("\.\.\/([^"]+)"\)/g)].map((m) => m[1]));
   assert.ok(files.length >= 2);
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
 });
@@ -33,6 +34,15 @@ test("네비게이션 바의 링크가 모두 있는 칸으로 간다", () => {
   for (const id of links) assert.match(html, new RegExp(`<section id="${id}"`));
 });
 
+test("메뉴 6개의 이름, 가격, 겨울 한정 표시가 의뢰서와 같다", () => {
+  const items = [...html.match(/<ul class="menu-wall">[\s\S]*?<\/ul>/)[0].matchAll(/<li>([\s\S]*?)<\/li>/g)]
+    .map(([, li]) => [...li.matchAll(/<(?:h3|p)[^>]*>([^<]+)</g)].map((m) => m[1]).join(" "));
+  assert.deepEqual(items, [
+    "아메리카노 2,500원", "카페라떼 3,000원", "딸기라떼 4,000원 겨울 한정",
+    "아이스티 2,500원", "크로플 3,500원", "오늘의 쿠키 2,000원",
+  ]);
+});
+
 test("본문 글자는 18px 이상, 가장 작은 글자도 16px 이상이다", () => {
   const rem = (name) => Number(css.match(new RegExp(`--${name}: ([\\d.]+)rem`))[1]);
   assert.ok(rem("text-body") * 16 >= 18);
@@ -40,6 +50,6 @@ test("본문 글자는 18px 이상, 가장 작은 글자도 16px 이상이다", 
 });
 
 test("글자와 바탕의 명암비가 4.5 이상이다", () => {
-  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"]])
+  for (const [text, back] of [["brown", "cream"], ["brown", "sun"], ["brown", "sky-top"], ["brown", "sky-mid"], ["brown", "sky-low"], ["brown", "honey"], ["brown-soft", "cream"], ["brown-soft", "sun"], ["cream", "hole"], ["cream", "berry"]])
     assert.ok(contrast(color(text), color(back)) >= 4.5, `${text} / ${back}`);
 });
