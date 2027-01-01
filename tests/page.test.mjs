@@ -22,7 +22,7 @@ test("핸드폰 너비에 맞추는 viewport 설정이 있다", () =>
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/));
 
 test("페이지가 쓰는 CSS와 JS 파일이 있다", () => {
-  const files = [...html.matchAll(/(?:href|src)="((?!https?:|#)[^"]+)"/g)].map((m) => m[1]);
+  const files = [...html.matchAll(/(?:href|src)="((?!https?:|tel:|#)[^"]+)"/g)].map((m) => m[1]);
   files.push(...[...css.matchAll(/url\("\.\.\/([^"]+)"\)/g)].map((m) => m[1]));
   assert.ok(files.length >= 2);
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
@@ -38,6 +38,25 @@ test("네비게이션 바의 링크가 모두 있는 칸으로 간다", () => {
   const links = [...html.match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, ["about", "menu", "cats", "reviews"]);
   for (const id of links) assert.match(html, new RegExp(`<section id="${id}"`));
+});
+
+test("가게 소개, 영업시간, 위치가 의뢰서와 같고 전화번호를 누르면 전화가 걸린다", () => {
+  const about = html.match(/<section id="about"[\s\S]*?<\/section>/)[0];
+  const text = about.replace(/<!--[\s\S]*?-->|<[^>]+>/g, "").replace(/\s+/g, " ");
+  for (const info of [
+    "카페 ‘오후 세 시’", "여는 날 화요일부터 일요일까지",
+    "여는 시간 오전 10시부터 오후 9시까지", "쉬는 날 월요일", "학교 정문 건너편 편의점 옆 1층",
+  ]) assert.ok(text.includes(info), info);
+  assert.match(about, /<a [^>]*href="tel:01000000000">[^<]*010-0000-0000<\/a>/);
+});
+
+test("지도와 카카오맵 링크가 같은 가게 위치를 가리킨다", () => {
+  const map = readFileSync(join(root, "js/map.js"), "utf8");
+  const [lat, lng] = map.match(/\[LAT, LNG\] = \[([\d.]+), ([\d.]+)\]/).slice(1);
+  assert.deepEqual([lat, lng], ["37.4354643", "127.1471201"]);
+  assert.match(html, new RegExp(`<div id="map"[^>]*><a href="https://map\\.kakao\\.com/link/map/[^",]+,${lat},${lng}">`));
+  assert.match(map, /marker: \{ position \}/);
+  assert.match(readFileSync(join(root, "js/app.js"), "utf8"), /import "\.\/map\.js";/);
 });
 
 test("메뉴 6개의 이름, 가격, 겨울 한정 표시가 의뢰서와 같다", () => {
